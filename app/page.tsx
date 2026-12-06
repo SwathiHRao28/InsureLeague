@@ -40,7 +40,7 @@ const services = [
     icon: TrendingUp,
     title: "Employee Benefits",
     description: "Group health, life, and accident cover to attract and retain talent.",
-    href: "/employee-benefits",
+    href: "/corporate/employee-benefits",
   },
 ];
 

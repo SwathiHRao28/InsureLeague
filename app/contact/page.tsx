@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { Phone, Mail, MapPin, Clock, Navigation } from "lucide-react";
 import { CallbackForm } from "@/components/forms/CallbackForm";
+import { OFFICE_ADDRESS_LINES } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact Us",
@@ -9,10 +10,9 @@ export const metadata: Metadata = pageMetadata({
   path: "/contact",
 });
 
-const OFFICE_ADDRESS =
-  "Infinite Basket Insurance Marketing Pvt Ltd, 10/106, 10th Main, 11th A Cross Rd, Malleshwaram, Bengaluru - 560 003 - Karnataka";
+const OFFICE_ADDRESS = OFFICE_ADDRESS_LINES.join("\n");
 const MAPS_EMBED_URL =
-  "https://www.google.com/maps?q=" + encodeURIComponent(OFFICE_ADDRESS) + "&output=embed";
+  "https://www.google.com/maps?q=" + encodeURIComponent(OFFICE_ADDRESS_LINES.join(" ")) + "&output=embed";
 const MAPS_LINK = "https://maps.app.goo.gl/wL4PTLL2TmEDZHPf6";
 
 type Detail = { icon: typeof Phone; label: string; items: { value: string; href?: string }[] };
@@ -22,9 +22,9 @@ const details: Detail[] = [
     icon: Phone,
     label: "Phone",
     items: [
-      { value: "98452 31663", href: "tel:+919845231663" },
-      { value: "99006 00661", href: "tel:+919900600661" },
-      { value: "080 - 2356 0205", href: "tel:+918023560205" },
+      { value: "+91 98452 31663", href: "tel:+919845231663" },
+      { value: "+91 99006 00661", href: "tel:+919900600661" },
+      { value: "+91 80 2356 0205", href: "tel:+918023560205" },
     ],
   },
   { icon: Mail, label: "Email", items: [{ value: "info@insureleague.com", href: "mailto:info@insureleague.com" }] },
@@ -59,7 +59,7 @@ export default function ContactPage() {
               className="absolute left-4 top-4 max-w-[75%] rounded-2xl bg-white p-4 shadow-lg"
             >
               <p className="text-sm font-semibold text-foreground">InsureLeague</p>
-              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{OFFICE_ADDRESS}</p>
+              <p className="mt-1 whitespace-pre-line text-xs leading-relaxed text-muted-foreground">{OFFICE_ADDRESS}</p>
               <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-primary">
                 <Navigation className="h-3 w-3" /> Get directions
               </span>
@@ -81,7 +81,7 @@ export default function ContactPage() {
                           {item.value}
                         </a>
                       ) : (
-                        <p key={item.value} className="text-sm font-medium leading-relaxed text-foreground">
+                        <p key={item.value} className="whitespace-pre-line text-sm font-medium leading-relaxed text-foreground">
                           {item.value}
                         </p>
                       )

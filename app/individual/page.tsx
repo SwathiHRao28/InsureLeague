@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { ArrowRight, FileText, PersonStanding, HeartPulse, Plane, GraduationCap } from "lucide-react";
 import { individualProducts } from "@/data/products";
-import individualHero from "@/images/10.jpeg";
+import individualHero from "@/images/individual.jpg";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 

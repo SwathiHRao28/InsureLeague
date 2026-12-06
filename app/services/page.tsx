@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import { ArrowRight, ShieldCheck, Users2, TrendingUp, HeartHandshake, FileCheck } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
-import servicesImg from "@/images/6.jpeg";
+import servicesImg from "@/images/services.jpg";
 
 export const metadata: Metadata = pageMetadata({
   title: "Services",
@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMetadata({
 const services = [
   { icon: ShieldCheck, title: "Corporate Insurance", description: "Keyman, D&O, employer-employee, cyber, and project insurance for businesses.", href: "/corporate" },
   { icon: HeartHandshake, title: "Individual & Family Plans", description: "Term, health, and retirement plans tailored to your life stage.", href: "/individual" },
-  { icon: TrendingUp, title: "Employee Benefits", description: "Group health, life, and accident cover to attract and retain talent.", href: "/employee-benefits" },
+  { icon: TrendingUp, title: "Employee Benefits", description: "Group health, life, and accident cover to attract and retain talent.", href: "/corporate/employee-benefits" },
   { icon: Users2, title: "Ongoing Advisory", description: "Support through renewals, policy changes, and claims — not just the first purchase.", href: "/consultation" },
   { icon: FileCheck, title: "Claims Assistance", description: "We help you navigate the claims process end-to-end when it matters most.", href: "/consultation" },
 ];

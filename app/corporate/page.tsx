@@ -1,19 +1,19 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { ArrowRight, Shield, UserCheck, Users, Lock, HardHat, FileCheck, PiggyBank, Briefcase } from "lucide-react";
+import { ArrowRight, Shield, UserCheck, Users, Lock, HardHat, FileCheck, PiggyBank, Briefcase, HeartHandshake } from "lucide-react";
 import { corporateProducts } from "@/data/products";
-import corporateHero from "@/images/1.jpeg";
+import corporateHero from "@/images/corporate.jpg";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = pageMetadata({
   title: "Corporate Insurance",
-  description: "Insurance solutions for businesses — Keyman, D&O, Employer-Employee, Cyber, Project, and Professional Indemnity insurance.",
+  description: "Insurance solutions for businesses — Keyman, D&O, Employer-Employee, Cyber, Project, and Professional Indemnity insurance, and Employee Benefits.",
   path: "/corporate",
 });
 
-const icons = { Shield, UserCheck, Users, Lock, HardHat, FileCheck, PiggyBank, Briefcase };
+const icons = { Shield, UserCheck, Users, Lock, HardHat, FileCheck, PiggyBank, Briefcase, HeartHandshake };
 const iconBySlug: Record<string, keyof typeof icons> = {
   "keyman-insurance": "Shield",
   "directors-liability-insurance": "UserCheck",
@@ -23,6 +23,7 @@ const iconBySlug: Record<string, keyof typeof icons> = {
   "professional-indemnity-insurance": "Briefcase",
   "surety-bonds": "FileCheck",
   "gratuity-investments": "PiggyBank",
+  "employee-benefits": "HeartHandshake",
 };
 
 export default function CorporatePage() {
@@ -42,7 +43,11 @@ export default function CorporatePage() {
 
       <section className="section-padding">
         <Reveal className="container-page flex flex-wrap justify-center gap-5">
-          {corporateProducts.map((product) => {
+          {[
+            ...corporateProducts,
+            // Employee Benefits has its own page layout but is listed with the corporate plans.
+            { slug: "employee-benefits", name: "Employee Benefits", tagline: "Group health, workmen compensation, accident cover and Corporate NPS for your team." },
+          ].map((product) => {
             const Icon = icons[iconBySlug[product.slug]];
             return (
               <Link

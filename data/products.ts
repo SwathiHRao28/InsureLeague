@@ -221,10 +221,11 @@ export const individualProducts: Product[] = [
       { title: "Cashless hospitalisation", description: "Wide network of hospitals for cashless treatment across India." },
       { title: "Family floater options", description: "A single sum insured shared across the family for cost efficiency." },
       { title: "No-claim bonus", description: "Sum insured increases for every claim-free year." },
+      { title: "Global cover", description: "Health cover for NRIs across the world." },
     ],
     whoItsFor: ["Families without adequate employer cover", "Self-employed individuals", "Senior citizens needing dedicated cover"],
     faqs: [
-      { question: "Are pre-existing diseases covered?", answer: "Yes, after a waiting period that typically ranges from 2–4 years depending on the policy and condition." },
+      { question: "Are pre-existing diseases covered?", answer: "Yes, after a waiting period that typically ranges from 2–3 years depending on the policy and condition. With riders, you can get cover from day 1." },
     ],
   },
   {

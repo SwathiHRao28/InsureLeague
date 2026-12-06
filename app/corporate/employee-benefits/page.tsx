@@ -1,15 +1,15 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { ArrowRight, HeartPulse, HardHat, Ambulance } from "lucide-react";
+import { ArrowRight, HeartPulse, HardHat, Ambulance, PiggyBank } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
-import benefitsImg from "@/images/7.jpeg";
+import benefitsImg from "@/images/employee-benefits.jpg";
 
 export const metadata: Metadata = pageMetadata({
   title: "Employee Benefits",
   description: "Group health, workmen compensation, and accident cover designed to attract and retain talent.",
-  path: "/employee-benefits",
+  path: "/corporate/employee-benefits",
 });
 
 const benefits = [
@@ -21,6 +21,12 @@ const benefits = [
       "Covers your legal liability to compensate employees for work related injury in workplace, disability or death under the Employees' Compensation Act, 1923.",
   },
   { icon: Ambulance, title: "Group Personal Accident", description: "Financial protection against accidental death or disability." },
+  {
+    icon: PiggyBank,
+    title: "Corporate National Pension Scheme",
+    description:
+      "A low-cost, PFRDA-regulated retirement benefit, with tax benefits for both the employer and the employee.",
+  },
 ];
 
 export default function EmployeeBenefitsPage() {
@@ -30,7 +36,7 @@ export default function EmployeeBenefitsPage() {
         eyebrow="For Employers"
         title="Employee Benefits that help you retain talent"
         image={benefitsImg}
-        imageAlt="Employer and employee shaking hands"
+        imageAlt="A team of employees celebrating together"
         description={
           <>
             Competitive employee benefits are one of the strongest levers for retention. We design
@@ -47,7 +53,7 @@ export default function EmployeeBenefitsPage() {
       </PageHero>
 
       <section className="section-padding">
-        <Reveal className="container-page grid gap-6 sm:grid-cols-3">
+        <Reveal className="container-page grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {benefits.map((b) => (
             <div key={b.title} className="rounded-2xl border border-border bg-white p-6 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
               <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent text-primary">

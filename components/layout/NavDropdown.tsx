@@ -19,6 +19,7 @@ import {
   Award,
   Presentation,
   Images,
+  HeartHandshake,
   ArrowRight,
   type LucideIcon,
 } from "lucide-react";
@@ -41,6 +42,7 @@ const iconMap: Record<NavIconName, LucideIcon> = {
   Award,
   Presentation,
   Images,
+  HeartHandshake,
 };
 
 export function NavDropdown({ group }: { group: NavGroup }) {

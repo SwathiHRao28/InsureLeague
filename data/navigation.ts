@@ -14,7 +14,8 @@ export type NavIconName =
   | "GraduationCap"
   | "Award"
   | "Presentation"
-  | "Images";
+  | "Images"
+  | "HeartHandshake";
 
 export interface NavItem {
   label: string;
@@ -58,6 +59,7 @@ export const corporateNav: NavGroup = {
     },
     { label: "Surety Bonds", href: "/corporate/surety-bonds", icon: "FileCheck" },
     { label: "Gratuity Investments", href: "/corporate/gratuity-investments", icon: "PiggyBank" },
+    { label: "Employee Benefits", href: "/corporate/employee-benefits", icon: "HeartHandshake" },
   ],
 };
 
@@ -99,7 +101,6 @@ export const primaryNavLinks = [
 ];
 
 export const secondaryNavLinks = [
-  { label: "Employee Benefits", href: "/employee-benefits" },
   { label: "Our partners", href: "/partners" },
 ];
 
@@ -132,6 +133,7 @@ export const insuranceProductOptions: Record<string, { value: string; label: str
     { value: "group-health", label: "Group Health Cover" },
     { value: "workmen-compensation", label: "Workmen Compensation" },
     { value: "group-personal-accident", label: "Group Personal Accident" },
+    { value: "corporate-national-pension-scheme", label: "Corporate National Pension Scheme" },
   ],
 };
 

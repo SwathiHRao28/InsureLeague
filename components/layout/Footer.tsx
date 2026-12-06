@@ -2,13 +2,14 @@ import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { corporateNav, individualNav } from "@/data/navigation";
+import { OFFICE_ADDRESS_LINES } from "@/lib/site";
 
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
     <footer className="border-t border-border bg-white">
-      <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1fr_1.1fr_0.9fr_1.5fr]">
         <div>
           <Logo size="sm" />
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
@@ -46,14 +47,6 @@ export function Footer() {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link
-                href="/employee-benefits"
-                className="text-sm text-muted-foreground transition-colors hover:text-primary"
-              >
-                Employee Benefits
-              </Link>
-            </li>
           </ul>
         </div>
 
@@ -64,13 +57,13 @@ export function Footer() {
               <Phone className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
               <div className="space-y-1">
                 <a href="tel:+919845231663" className="block hover:text-primary">
-                  98452 31663
+                  +91 98452 31663
                 </a>
                 <a href="tel:+919900600661" className="block hover:text-primary">
-                  99006 00661
+                  +91 99006 00661
                 </a>
                 <a href="tel:+918023560205" className="block hover:text-primary">
-                  080 - 2356 0205
+                  +91 80 2356 0205
                 </a>
               </div>
             </li>
@@ -88,8 +81,11 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="hover:text-primary"
               >
-                Infinite Basket Insurance Marketing Pvt Ltd, 10/106, 10th Main, 11th A Cross Rd,
-                Malleshwaram, Bengaluru - 560 003 - Karnataka
+                {OFFICE_ADDRESS_LINES.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
               </a>
             </li>
           </ul>
@@ -97,7 +93,11 @@ export function Footer() {
       </div>
 
       <div className="border-t border-border">
-        <div className="container-page flex flex-col items-center justify-between gap-3 py-6 sm:flex-row">
+        <p className="container-page pt-6 text-center text-xs text-muted-foreground sm:text-left">
+          *All insurance policies are subject to insurers&apos; underwriting guidelines, terms and
+          conditions.
+        </p>
+        <div className="container-page flex flex-col items-center justify-between gap-3 pb-6 pt-3 sm:flex-row">
           <p className="text-xs text-muted-foreground">
             © {year} InsureLeague. All rights reserved. IRDAI Registration No. IMF187123560320210407.
           </p>

@@ -10,8 +10,13 @@ import termImage from "@/images/10.jpeg";
 import keymanImage from "@/images/4.jpeg";
 import directorsLiabilityImage from "@/images/5.jpeg";
 import employerEmployeeImage from "@/images/7.jpeg";
-import cybersecurityImage from "@/images/6.jpeg"; // placeholder, no dedicated asset yet
+import cybersecurityImage from "@/images/cybersecurity.jpg";
 import projectInsuranceImage from "@/images/11.jpeg";
+import professionalIndemnityImage from "@/images/professional-indemnity.jpg";
+import suretyBondsImage from "@/images/surety-bonds.jpg";
+import gratuityImage from "@/images/gratuity-investments.jpg";
+import travelImage from "@/images/travel-insurance.jpg";
+import childrenEducationImage from "@/images/children-education.jpg";
 
 const productBackgrounds: Record<string, StaticImageData[]> = {
   "retirement-plans": [retirement8],
@@ -22,6 +27,11 @@ const productBackgrounds: Record<string, StaticImageData[]> = {
   "employer-employee-insurance": [employerEmployeeImage],
   "cybersecurity-insurance": [cybersecurityImage],
   "project-insurance": [projectInsuranceImage],
+  "professional-indemnity-insurance": [professionalIndemnityImage],
+  "surety-bonds": [suretyBondsImage],
+  "gratuity-investments": [gratuityImage],
+  "travel-insurance": [travelImage],
+  "children-education-plans": [childrenEducationImage],
 };
 
 export function PolicyPageTemplate({ product }: { product: Product }) {
@@ -124,7 +134,9 @@ export function PolicyPageTemplate({ product }: { product: Product }) {
           {featuresHaveDetail ? (
             <Reveal>
               <h2 className="text-2xl sm:text-3xl">{featuresHeading}</h2>
-              <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <div
+                className={`mt-6 grid gap-5 sm:grid-cols-2 ${product.features.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}
+              >
                 {product.features.map((feature) => (
                   <div key={feature.title} className="rounded-2xl border border-border bg-white p-5">
                     <h3 className="text-lg font-semibold text-foreground">{feature.title}</h3>
