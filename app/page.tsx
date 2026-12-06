@@ -13,8 +13,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import bgOne from "@/images/1.jpeg";
-import corporateServicesImg from "@/images/6.jpeg";
-import individualServicesImg from "@/images/2.jpeg";
+import corporateServicesImg from "@/images/corporate.jpg";
+import individualServicesImg from "@/images/individual.jpg";
 import { ReviewCarousel } from "@/components/ReviewCarousel";
 import { Reveal } from "@/components/Reveal";
 import type { Metadata } from "next";
@@ -114,6 +114,7 @@ export default function HomePage() {
               href="/corporate"
               cta="Explore Corporate Services"
               icon={Users2}
+              imageClassName="object-top"
             />
             <ServiceCard
               image={individualServicesImg}
@@ -223,6 +224,7 @@ function ServiceCard({
   href,
   cta,
   icon: Icon,
+  imageClassName,
 }: {
   image: StaticImageData;
   title: string;
@@ -230,6 +232,7 @@ function ServiceCard({
   href: string;
   cta: string;
   icon: LucideIcon;
+  imageClassName?: string;
 }) {
   return (
     <div className="group relative aspect-[4/3] overflow-hidden rounded-3xl sm:aspect-[16/12] lg:aspect-[16/10]">
@@ -238,7 +241,7 @@ function ServiceCard({
         alt={title}
         fill
         sizes="(min-width: 640px) 50vw, 100vw"
-        className="object-cover transition-transform duration-700 group-hover:scale-105"
+        className={`object-cover transition-transform duration-700 group-hover:scale-105 ${imageClassName ?? ""}`}
       />
       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/35 to-transparent" />
       <div className="absolute inset-0 flex flex-col justify-end p-6 text-white sm:p-8">

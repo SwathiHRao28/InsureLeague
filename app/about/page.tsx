@@ -9,7 +9,7 @@ import { GallerySlideshow } from "@/components/gallery/GallerySlideshow";
 import { getGalleryPhotos } from "@/lib/gallery";
 import aboutImg from "@/images/about-directors.jpeg";
 import induImg from "@/images/team/indu-ramanujam.jpeg";
-import jaisimhaImg from "@/images/team/jaisimha-nuggehally-srinath.jpeg";
+import jaisimhaImg from "@/images/team/jaisimha-nuggehalli-srinath.jpeg";
 
 export const metadata: Metadata = pageMetadata({
   title: "About Us",
@@ -37,11 +37,11 @@ const leaders: Leader[] = [
     ],
   },
   {
-    name: "Jaisimha Nuggehally Srinath",
+    name: "Jaisimha Nuggehalli Srinath",
     role: "Director & Principal Officer",
     photo: jaisimhaImg,
     bio: [
-      "Jaisimha Nuggehally Srinath is a seasoned banking and finance professional with 25 years of experience across leading financial institutions. A postgraduate from Symbiosis, Pune, he has held senior leadership positions with Development Bank of Singapore (Lakshmi Vilas Bank), Axis Bank and Sundaram Finance, gaining extensive experience across banking, financial services and business management.",
+      "Jaisimha Nuggehalli Srinath is a seasoned banking and finance professional with 25 years of experience across leading financial institutions. A postgraduate from Symbiosis, Pune, he has held senior leadership positions with Development Bank of Singapore (Lakshmi Vilas Bank), Axis Bank and Sundaram Finance, gaining extensive experience across banking, financial services and business management.",
       "His expertise spans business development, strategic leadership, financial services and business growth, with a strong track record of building and scaling business verticals, establishing new lines of business and driving them towards sustainable profitability. He has been instrumental in identifying business opportunities, developing new markets and translating strategies into profitable business outcomes.",
       "As Promoter & Principal Officer of InsureLeague, he brings his extensive experience in financial services, business strategy and risk management to serve individuals, business owners and MSMEs with structured and customer-focused financial solutions.",
     ],
@@ -57,7 +57,7 @@ export default function AboutPage() {
         eyebrow="About InsureLeague"
         title="Independent insurance advisory, built on trust."
         image={aboutImg}
-        imageAlt="InsureLeague directors Indu Ramanujam and Jaisimha Nuggehally Srinath with an award"
+        imageAlt="InsureLeague directors Indu Ramanujam and Jaisimha Nuggehalli Srinath with an award"
         imageClassName="object-top"
         description={
           <>

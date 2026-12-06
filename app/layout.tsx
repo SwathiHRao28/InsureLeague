@@ -61,6 +61,7 @@ const businessJsonLd = {
   })),
   address: { "@type": "PostalAddress", ...BUSINESS.address },
   hasMap: BUSINESS.mapsUrl,
+  sameAs: [BUSINESS.linkedinUrl],
   areaServed: { "@type": "City", name: "Bengaluru" },
   openingHoursSpecification: [
     {

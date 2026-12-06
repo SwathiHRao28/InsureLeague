@@ -24,6 +24,7 @@ export const BUSINESS = {
     addressCountry: "IN",
   },
   mapsUrl: "https://maps.app.goo.gl/wL4PTLL2TmEDZHPf6",
+  linkedinUrl: "https://www.linkedin.com/company/insureleague/",
 };
 
 // The office address exactly as the client wants it shown, one line per entry.

@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin, Linkedin } from "lucide-react";
 import { corporateNav, individualNav } from "@/data/navigation";
-import { OFFICE_ADDRESS_LINES } from "@/lib/site";
+import { BUSINESS, OFFICE_ADDRESS_LINES } from "@/lib/site";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -86,6 +86,12 @@ export function Footer() {
                     {line}
                   </span>
                 ))}
+              </a>
+            </li>
+            <li className="flex items-start gap-2.5 text-sm text-muted-foreground">
+              <Linkedin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+              <a href={BUSINESS.linkedinUrl} target="_blank" rel="noopener noreferrer" className="hover:text-primary">
+                LinkedIn
               </a>
             </li>
           </ul>

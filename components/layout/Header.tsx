@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { useState } from "react";
-import { ChevronDown, Home, LockKeyhole, Menu } from "lucide-react";
+import { ChevronDown, Home, Linkedin, LockKeyhole, Menu } from "lucide-react";
 import { AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { BUSINESS } from "@/lib/site";
 import {
   corporateNav,
   individualNav,
@@ -49,6 +50,15 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-4 lg:flex">
+          <a
+            href={BUSINESS.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center rounded-xl border border-border bg-white px-4 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-muted"
+            aria-label="InsureLeague on LinkedIn"
+          >
+            <Linkedin className="h-4 w-4" />
+          </a>
           <Link
             href="/"
             className="inline-flex items-center justify-center rounded-xl border border-border bg-white px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
@@ -71,14 +81,25 @@ export function Header() {
           </Link>
         </div>
 
-        <button
-          type="button"
-          className="inline-flex items-center justify-center rounded-lg p-2 text-foreground lg:hidden"
-          onClick={() => setMobileOpen(true)}
-          aria-label="Open menu"
-        >
-          <Menu className="h-6 w-6" />
-        </button>
+        <div className="flex items-center gap-1 lg:hidden">
+          <a
+            href={BUSINESS.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center rounded-lg p-2 text-primary"
+            aria-label="InsureLeague on LinkedIn"
+          >
+            <Linkedin className="h-5 w-5" />
+          </a>
+          <button
+            type="button"
+            className="inline-flex items-center justify-center rounded-lg p-2 text-foreground"
+            onClick={() => setMobileOpen(true)}
+            aria-label="Open menu"
+          >
+            <Menu className="h-6 w-6" />
+          </button>
+        </div>
       </div>
 
       <div className="hidden border-t border-border/70 bg-white lg:block">

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { Phone, Mail, MapPin, Clock, Navigation } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, Navigation, Linkedin } from "lucide-react";
 import { CallbackForm } from "@/components/forms/CallbackForm";
-import { OFFICE_ADDRESS_LINES } from "@/lib/site";
+import { BUSINESS, OFFICE_ADDRESS_LINES } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact Us",
@@ -29,6 +29,7 @@ const details: Detail[] = [
   },
   { icon: Mail, label: "Email", items: [{ value: "info@insureleague.com", href: "mailto:info@insureleague.com" }] },
   { icon: MapPin, label: "Office", items: [{ value: OFFICE_ADDRESS }] },
+  { icon: Linkedin, label: "LinkedIn", items: [{ value: "linkedin.com/company/insureleague", href: BUSINESS.linkedinUrl }] },
   { icon: Clock, label: "Hours", items: [{ value: "Mon – Sat, 9 AM – 7 PM" }] },
 ];
 
@@ -77,7 +78,12 @@ export default function ContactPage() {
                   <div className="flex flex-wrap gap-x-4 gap-y-1">
                     {d.items.map((item) =>
                       item.href ? (
-                        <a key={item.value} href={item.href} className="text-sm font-medium text-foreground hover:text-primary">
+                        <a
+                          key={item.value}
+                          href={item.href}
+                          {...(item.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                          className="text-sm font-medium text-foreground hover:text-primary"
+                        >
                           {item.value}
                         </a>
                       ) : (

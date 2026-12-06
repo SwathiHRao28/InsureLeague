@@ -34,6 +34,7 @@ export default function CorporatePage() {
         title="Corporate Insurance Solutions"
         image={corporateHero}
         imageAlt="Corporate insurance solutions"
+        imageClassName="object-top"
         description={
           <>
             Protect your people, leadership, and operations with insurance built for how modern businesses run.
