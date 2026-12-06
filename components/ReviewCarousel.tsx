@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { BUSINESS } from "@/lib/site";
 import { toast } from "sonner";
 import { ArrowLeft, ArrowRight, Loader2, PenLine, Star, X } from "lucide-react";
 import { featuredReviews, type Review } from "@/data/reviews";
@@ -69,7 +70,7 @@ export function ReviewCarousel() {
     .map((offset) => (currentIndex + offset) % reviews.length);
 
   return (
-    <section className="section-padding section-tint">
+    <section id="reviews" className="section-padding section-tint scroll-mt-16 lg:scroll-mt-28">
       <div className="container-page">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -189,6 +190,18 @@ export function ReviewCarousel() {
             />
           ))}
         </div>
+
+        <p className="text-muted-foreground mt-6 text-center text-base sm:text-lg">
+          For more reviews,{" "}
+          <a
+            href={BUSINESS.googleReviewsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary font-semibold underline-offset-4 hover:underline"
+          >
+            click here
+          </a>
+        </p>
       </div>
 
       {formOpen && (

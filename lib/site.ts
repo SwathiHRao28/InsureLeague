@@ -25,6 +25,8 @@ export const BUSINESS = {
   },
   mapsUrl: "https://maps.app.goo.gl/wL4PTLL2TmEDZHPf6",
   linkedinUrl: "https://www.linkedin.com/company/insureleague/",
+  // Opens InsureLeague's Google business listing, where the Google reviews are.
+  googleReviewsUrl: "https://share.google/vmQlSsECdN5EP1vpZ",
 };
 
 // The office address exactly as the client wants it shown, one line per entry.

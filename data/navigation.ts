@@ -102,6 +102,7 @@ export const primaryNavLinks = [
 
 export const secondaryNavLinks = [
   { label: "Our partners", href: "/partners" },
+  { label: "Client reviews", href: "/#reviews" },
 ];
 
 // Insurance category -> product dependent-dropdown mapping used by the callback form.

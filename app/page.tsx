@@ -98,7 +98,7 @@ export default function HomePage() {
         </div>
       </div>
 
-      <section id="services" className="section-padding">
+      <section id="services" className="section-padding scroll-mt-16 lg:scroll-mt-28">
         <div className="container-page">
           <Reveal>
             <h2 className="max-w-xl text-3xl sm:text-4xl">Our services</h2>
