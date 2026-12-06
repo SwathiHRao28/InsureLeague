@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LayoutDashboard, ShieldCheck } from "lucide-react";
+import { LayoutDashboard, Newspaper, ShieldCheck } from "lucide-react";
 import { LogoutButton } from "@/components/admin/LogoutButton";
 
 export const metadata: Metadata = {
@@ -30,6 +30,13 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           >
             <LayoutDashboard className="h-4 w-4" />
             Dashboard
+          </Link>
+          <Link
+            href="/admin/blogs"
+            className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-foreground/80 hover:bg-white hover:text-primary"
+          >
+            <Newspaper className="h-4 w-4" />
+            Blogs
           </Link>
         </nav>
         {children}

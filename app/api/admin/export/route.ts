@@ -10,6 +10,7 @@ const COLUMNS = [
   "customer_type",
   "insurance_category",
   "insurance_product",
+  "callback_date",
   "callback_time",
   "message",
   "status",

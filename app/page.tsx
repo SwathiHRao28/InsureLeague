@@ -17,6 +17,11 @@ import corporateServicesImg from "@/images/6.jpeg";
 import individualServicesImg from "@/images/2.jpeg";
 import { ReviewCarousel } from "@/components/ReviewCarousel";
 import { Reveal } from "@/components/Reveal";
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { BUSINESS } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({ description: BUSINESS.description, path: "" });
 
 const services = [
   {
@@ -88,7 +93,7 @@ export default function HomePage() {
             <Stat icon={Award} value="35+ Years" label="of Experience" />
             <Stat icon={Star} value="Top Rated" label="on Google Reviews" />
             <Stat icon={ShieldCheck} value="IRDAI" label="Registered" />
-            <Stat icon={Users2} value="12 Partners" label="Insurer Network" />
+            <Stat icon={Users2} value="10 Partners" label="Insurer Network" />
           </div>
         </div>
       </div>

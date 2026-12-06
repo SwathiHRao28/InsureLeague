@@ -10,6 +10,7 @@ import { Logo } from "@/components/Logo";
 import {
   corporateNav,
   individualNav,
+  galleryNav,
   primaryNavLinks,
   secondaryNavLinks,
   type NavGroup,
@@ -28,7 +29,7 @@ const rowClass =
 // Rendered into <body> through a portal: the sticky header uses backdrop-blur, which would otherwise
 // trap this fixed-position panel inside the header's 64px height.
 export function MobileMenu({ open, onClose }: MobileMenuProps) {
-  const [expanded, setExpanded] = useState<"corporate" | "individual" | null>(null);
+  const [expanded, setExpanded] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
 
@@ -55,7 +56,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
 
   if (!mounted) return null;
 
-  const group = (key: "corporate" | "individual", nav: NavGroup) => (
+  const group = (key: string, nav: NavGroup) => (
     <div>
       <button
         type="button"
@@ -92,7 +93,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                 onClick={onClose}
                 className="inline-flex items-center gap-1.5 px-3 py-2.5 text-[15px] font-semibold text-primary"
               >
-                See all <ArrowRight className="h-4 w-4" />
+                {nav.seeAllLabel ?? "See all"} <ArrowRight className="h-4 w-4" />
               </Link>
             </li>
           </motion.ul>
@@ -146,6 +147,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
               </Link>
               {group("corporate", corporateNav)}
               {group("individual", individualNav)}
+              {group("gallery", galleryNav)}
               {[...secondaryNavLinks, ...primaryNavLinks].map((link) => (
                 <Link key={link.href} href={link.href} onClick={onClose} className={rowClass}>
                   {link.label}

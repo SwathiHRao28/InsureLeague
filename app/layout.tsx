@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: "%s | InsureLeague",
   },
   description:
-    "InsureLeague is an IRDAI-approved insurance marketing firm offering corporate and individual insurance advisory, risk management, and strategic protection solutions.",
+    "InsureLeague is an IRDAI-approved Insurance Marketing Firm offering corporate and individual insurance advisory, risk management, and strategic protection solutions.",
   applicationName: "InsureLeague",
   openGraph: {
     type: "website",
@@ -72,6 +72,16 @@ const businessJsonLd = {
   ],
 };
 
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  name: BUSINESS.name,
+  url: SITE_URL,
+  publisher: { "@id": `${SITE_URL}/#business` },
+  inLanguage: "en-IN",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -80,7 +90,7 @@ export default function RootLayout({
       <body className="font-sans antialiased">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd).replace(/</g, "\\u003c") }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify([businessJsonLd, websiteJsonLd]).replace(/</g, "\\u003c") }}
         />
         <Header />
         <main>{children}</main>

@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { ShieldCheck } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import partnersImg from "@/images/11.jpeg";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Our Partners",
   description: "InsureLeague works with a panel of leading insurers to give you independent, unbiased recommendations.",
-};
+  path: "/partners",
+});
 
 type Partner = { name: string; category: "life" | "general" };
 

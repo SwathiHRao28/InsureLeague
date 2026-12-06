@@ -1,18 +1,10 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { createClient, createServiceRoleClient } from "@/lib/supabase/server";
+import { createServiceRoleClient } from "@/lib/supabase/server";
 import { logAdminAction } from "@/lib/audit-log";
+import { requireAdmin } from "@/lib/admin-auth";
 import { callbackStatusValues, type CallbackStatus } from "@/lib/validations/callback";
-
-async function requireAdmin() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) throw new Error("Not authenticated");
-  return user;
-}
 
 export async function updateRequestStatus(id: string, status: CallbackStatus) {
   const user = await requireAdmin();

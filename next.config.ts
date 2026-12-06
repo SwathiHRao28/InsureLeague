@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [{ protocol: "https", hostname: "**" }],
   },
+  async redirects() {
+    return [{ source: "/newsletter", destination: "/blogs", permanent: true }];
+  },
   async headers() {
     return [
       {

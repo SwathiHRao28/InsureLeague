@@ -8,7 +8,13 @@ export type NavIconName =
   | "PersonStanding"
   | "HeartPulse"
   | "FileCheck"
-  | "PiggyBank";
+  | "PiggyBank"
+  | "Briefcase"
+  | "Plane"
+  | "GraduationCap"
+  | "Award"
+  | "Presentation"
+  | "Images";
 
 export interface NavItem {
   label: string;
@@ -19,6 +25,8 @@ export interface NavItem {
 export interface NavGroup {
   label: string;
   seeAllHref: string;
+  /** Text of the last link in the dropdown; defaults to "See all". */
+  seeAllLabel?: string;
   items: NavItem[];
 }
 
@@ -26,7 +34,7 @@ export const corporateNav: NavGroup = {
   label: "Corporate",
   seeAllHref: "/corporate",
   items: [
-    { label: "Key Man Insurance", href: "/corporate/keyman-insurance", icon: "Shield" },
+    { label: "Keyman Insurance", href: "/corporate/keyman-insurance", icon: "Shield" },
     {
       label: "Director's Liability Insurance",
       href: "/corporate/directors-liability-insurance",
@@ -43,6 +51,11 @@ export const corporateNav: NavGroup = {
       icon: "Lock",
     },
     { label: "Project Insurance", href: "/corporate/project-insurance", icon: "HardHat" },
+    {
+      label: "Professional Indemnity Insurance",
+      href: "/corporate/professional-indemnity-insurance",
+      icon: "Briefcase",
+    },
     { label: "Surety Bonds", href: "/corporate/surety-bonds", icon: "FileCheck" },
     { label: "Gratuity Investments", href: "/corporate/gratuity-investments", icon: "PiggyBank" },
   ],
@@ -59,13 +72,29 @@ export const individualNav: NavGroup = {
       icon: "PersonStanding",
     },
     { label: "Health Insurance", href: "/individual/health-insurance", icon: "HeartPulse" },
+    { label: "Travel Insurance", href: "/individual/travel-insurance", icon: "Plane" },
+    {
+      label: "Children Education Plans",
+      href: "/individual/children-education-plans",
+      icon: "GraduationCap",
+    },
+  ],
+};
+
+export const galleryNav: NavGroup = {
+  label: "Gallery",
+  seeAllHref: "/gallery",
+  seeAllLabel: "All photos",
+  items: [
+    { label: "Recognition", href: "/gallery/recognition", icon: "Award" },
+    { label: "Training", href: "/gallery/training", icon: "Presentation" },
   ],
 };
 
 export const primaryNavLinks = [
   { label: "About us", href: "/about" },
   { label: "Services", href: "/#services" },
-  { label: "Newsletter", href: "/newsletter" },
+  { label: "Blogs", href: "/blogs" },
   { label: "Contact us", href: "/contact" },
 ];
 
@@ -83,11 +112,12 @@ export const insuranceCategoryOptions = [
 
 export const insuranceProductOptions: Record<string, { value: string; label: string }[]> = {
   corporate: [
-    { value: "keyman-insurance", label: "Key Man Insurance" },
+    { value: "keyman-insurance", label: "Keyman Insurance" },
     { value: "directors-liability-insurance", label: "Director's Liability Insurance" },
     { value: "employer-employee-insurance", label: "Employer Employee Insurance" },
     { value: "cybersecurity-insurance", label: "Cybersecurity Insurance" },
     { value: "project-insurance", label: "Project Insurance" },
+    { value: "professional-indemnity-insurance", label: "Professional Indemnity Insurance" },
     { value: "surety-bonds", label: "Surety Bonds" },
     { value: "gratuity-investments", label: "Gratuity Investments" },
   ],
@@ -95,10 +125,12 @@ export const insuranceProductOptions: Record<string, { value: string; label: str
     { value: "term-plans", label: "Term Plans" },
     { value: "retirement-plans", label: "Retirement Plans" },
     { value: "health-insurance", label: "Health Insurance" },
+    { value: "travel-insurance", label: "Travel Insurance" },
+    { value: "children-education-plans", label: "Children Education Plans" },
   ],
   "employee-benefits": [
     { value: "group-health", label: "Group Health Cover" },
-    { value: "group-term-life", label: "Group Term Life" },
+    { value: "workmen-compensation", label: "Workmen Compensation" },
     { value: "group-personal-accident", label: "Group Personal Accident" },
   ],
 };

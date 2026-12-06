@@ -9,6 +9,7 @@ interface CallbackNotificationInput {
   customerType: string;
   insuranceCategory: string;
   insuranceProduct: string;
+  callbackDate: string;
   callbackTime: string;
   message?: string;
 }
@@ -35,6 +36,7 @@ export async function sendCallbackNotification(data: CallbackNotificationInput) 
           <tr><td><strong>Customer type</strong></td><td>${escapeHtml(data.customerType)}</td></tr>
           <tr><td><strong>Category</strong></td><td>${escapeHtml(data.insuranceCategory)}</td></tr>
           <tr><td><strong>Product</strong></td><td>${escapeHtml(data.insuranceProduct)}</td></tr>
+          <tr><td><strong>Preferred date</strong></td><td>${escapeHtml(data.callbackDate)}</td></tr>
           <tr><td><strong>Preferred time</strong></td><td>${escapeHtml(data.callbackTime)}</td></tr>
           <tr><td><strong>Message</strong></td><td>${escapeHtml(data.message || "—")}</td></tr>
         </table>

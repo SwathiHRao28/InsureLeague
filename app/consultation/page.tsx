@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { CallbackForm } from "@/components/forms/CallbackForm";
 import { Clock, ShieldCheck, PhoneCall } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Request a Consultation",
   description: "Request a callback from an InsureLeague advisor — no obligation, no jargon.",
-};
+  path: "/consultation",
+});
 
 const reassurances = [
   { icon: PhoneCall, text: "A dedicated advisor calls you back — no call centre queues." },

@@ -1,8 +1,9 @@
 import Image, { StaticImageData } from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import type { Product } from "@/data/products";
 import { Reveal } from "@/components/Reveal";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/seo";
 import retirement8 from "@/images/8.jpeg";
 import healthImage from "@/images/9.jpeg";
 import termImage from "@/images/10.jpeg";
@@ -42,10 +43,31 @@ export function PolicyPageTemplate({ product }: { product: Product }) {
   }
   const cardCols = cards.length === 3 ? "lg:grid-cols-3" : cards.length === 2 ? "lg:grid-cols-2" : "";
 
+  const categoryPath = `/${product.category}`;
+  const structuredData: object[] = [
+    breadcrumbJsonLd([
+      { name: "Home", path: "" },
+      { name: product.category === "corporate" ? "Corporate Insurance" : "Individual Insurance", path: categoryPath },
+      { name: product.name, path: `${categoryPath}/${product.slug}` },
+    ]),
+  ];
+  if (product.faqs.length > 0) {
+    structuredData.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: product.faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
+    });
+  }
+
   return (
     <div>
-      <section className="section-tint">
-        <div className="container-page grid items-center gap-8 py-10 sm:py-12 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
+      <JsonLd data={structuredData} />
+      <section className="page-hero section-tint">
+        <div className="container-page grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
           <div>
             <p className="eyebrow">
               {product.category === "corporate" ? "Corporate Insurance" : "Individual Insurance"}
@@ -57,12 +79,6 @@ export function PolicyPageTemplate({ product }: { product: Product }) {
               <p className="mt-4 text-lg leading-relaxed text-slate-600">{product.tagline}</p>
             ) : null}
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="/consultation"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:-translate-y-0.5 hover:bg-primary/95"
-              >
-                Request a callback <ArrowRight className="h-4 w-4" />
-              </Link>
               <Link
                 href={product.category === "corporate" ? "/corporate" : "/individual"}
                 className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-900 transition hover:border-primary hover:text-primary"

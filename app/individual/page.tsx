@@ -1,21 +1,25 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, FileText, PersonStanding, HeartPulse } from "lucide-react";
+import { pageMetadata } from "@/lib/seo";
+import { ArrowRight, FileText, PersonStanding, HeartPulse, Plane, GraduationCap } from "lucide-react";
 import { individualProducts } from "@/data/products";
 import individualHero from "@/images/10.jpeg";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Individual Insurance",
-  description: "Term, retirement, and health insurance plans for individuals and families.",
-};
+  description: "Term, retirement, health, travel insurance and children education plans for individuals and families.",
+  path: "/individual",
+});
 
-const icons = { FileText, PersonStanding, HeartPulse };
+const icons = { FileText, PersonStanding, HeartPulse, Plane, GraduationCap };
 const iconBySlug: Record<string, keyof typeof icons> = {
   "term-plans": "FileText",
   "retirement-plans": "PersonStanding",
   "health-insurance": "HeartPulse",
+  "travel-insurance": "Plane",
+  "children-education-plans": "GraduationCap",
 };
 
 export default function IndividualPage() {

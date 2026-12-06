@@ -9,11 +9,11 @@ export const SITE_URL = (
 
 export const BUSINESS = {
   name: "InsureLeague",
-  legalName: "Infinite Basket Insurance Marketing P Ltd",
+  legalName: "Infinite Basket Insurance Marketing Pvt Ltd",
   slogan: "Securing Lives",
   // Client-provided wording (same as the site's meta description) — do not rewrite.
   description:
-    "InsureLeague is an IRDAI-approved insurance marketing firm offering corporate and individual insurance advisory, risk management, and strategic protection solutions.",
+    "InsureLeague is an IRDAI-approved Insurance Marketing Firm offering corporate and individual insurance advisory, risk management, and strategic protection solutions.",
   email: "info@insureleague.com",
   phones: ["+91-98452-31663", "+91-99006-00661", "+91-80-2356-0205"],
   address: {

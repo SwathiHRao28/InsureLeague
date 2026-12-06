@@ -12,7 +12,7 @@ export function Footer() {
         <div>
           <Logo size="sm" />
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-            IRDAI-approved insurance marketing firm offering corporate and individual insurance
+            IRDAI-approved Insurance Marketing Firm offering corporate and individual insurance
             advisory, risk management, and strategic protection solutions.
           </p>
         </div>
@@ -88,7 +88,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="hover:text-primary"
               >
-                Infinite Basket Insurance Marketing P Ltd, 10/106, 10th Main, 11th A Cross Rd,
+                Infinite Basket Insurance Marketing Pvt Ltd, 10/106, 10th Main, 11th A Cross Rd,
                 Malleshwaram, Bengaluru - 560 003 - Karnataka
               </a>
             </li>

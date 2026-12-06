@@ -1,14 +1,16 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { ArrowRight, ShieldCheck, Users2, TrendingUp, HeartHandshake, FileCheck } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import servicesImg from "@/images/6.jpeg";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Services",
   description: "Corporate insurance, individual plans, employee benefits, and claims support from InsureLeague.",
-};
+  path: "/services",
+});
 
 const services = [
   { icon: ShieldCheck, title: "Corporate Insurance", description: "Keyman, D&O, employer-employee, cyber, and project insurance for businesses.", href: "/corporate" },

@@ -20,13 +20,13 @@ export const corporateProducts: Product[] = [
   {
     slug: "keyman-insurance",
     category: "corporate",
-    name: "Key Man Insurance",
+    name: "Keyman Insurance",
     tagline: "Protect your business against the loss of critical talent.",
     summary:
-      "Key Man Insurance Safeguard's corporate revenue and stability against the loss of key personnel, founders, or directors with Keyman Insurance.",
+      "Keyman Insurance Safeguard's corporate revenue and stability against the loss of key personnel, founders, or directors with Keyman Insurance.",
     featuresHeading: "Benefits to the Business",
     features: [{ title: "Financial security" }, { title: "Business continuity" }, { title: "Helps in talent retention" }],
-    whoItsForHeading: "Who is a Key Man",
+    whoItsForHeading: "Who is a Keyman",
     whoItsFor: ["Director", "Promoter", "Business Owner", "Any person critical to business operations and growth"],
     faqs: [
       {
@@ -52,7 +52,7 @@ export const corporateProducts: Product[] = [
       { title: "Personal Liability of Directors & Officers" },
     ],
     whoItsForHeading: "Who it Protects",
-    whoItsFor: ["Directors, Promoters", "Key Managerial Personnel, CXO's", "Senior Officers"],
+    whoItsFor: ["Directors, Promoters", "Keymanagerial Personnel, CXO's", "Senior Officers"],
     faqs: [
       {
         question: "Does D&O cover fraud?",
@@ -109,6 +109,33 @@ export const corporateProducts: Product[] = [
     whoItsForHeading: "Who needs it",
     whoItsFor: ["Infrastructure projects", "Construction companies", "Engineering & installation contractors etc"],
     faqs: [{ question: "Can cover be arranged for a single project?", answer: "Yes — project-specific policies are common and are tailored to project duration and value." }],
+  },
+  {
+    slug: "professional-indemnity-insurance",
+    category: "corporate",
+    name: "Professional Indemnity Insurance",
+    tagline: "Protection against claims of professional negligence.",
+    summary:
+      "Professional Indemnity insurance protects professionals and firms against legal liability arising from errors, omissions or negligence in the professional services they provide, subject to the policy terms.",
+    featuresHeading: "What it will cover",
+    features: [
+      { title: "Legal Defence Costs" },
+      { title: "Compensation / Damages awarded to clients, Subject to policy terms" },
+      { title: "Claims arising from errors, omissions or negligence" },
+    ],
+    whoItsForHeading: "Who needs it",
+    whoItsFor: [
+      "Doctors, Architects & Engineers",
+      "Chartered Accountants & Consultants",
+      "IT & Professional Services Firms",
+    ],
+    faqs: [
+      {
+        question: "Is Professional Indemnity the same as Director's Liability (D&O)?",
+        answer:
+          "No. Professional Indemnity covers claims from clients over the services you provide, while D&O covers claims against directors and officers for decisions taken in a managerial capacity.",
+      },
+    ],
   },
   {
     slug: "surety-bonds",
@@ -198,6 +225,56 @@ export const individualProducts: Product[] = [
     whoItsFor: ["Families without adequate employer cover", "Self-employed individuals", "Senior citizens needing dedicated cover"],
     faqs: [
       { question: "Are pre-existing diseases covered?", answer: "Yes, after a waiting period that typically ranges from 2–4 years depending on the policy and condition." },
+    ],
+  },
+  {
+    slug: "travel-insurance",
+    category: "individual",
+    name: "Travel Insurance",
+    tagline: "Travel with confidence, in India and abroad.",
+    summary:
+      "Travel insurance covers medical emergencies and travel-related losses during your trip, so an unexpected event away from home does not become a financial burden.",
+    featuresHeading: "What it covers",
+    features: [
+      { title: "Emergency medical expenses & hospitalisation abroad" },
+      { title: "Trip cancellation, delay & interruption" },
+      { title: "Loss of baggage & passport" },
+    ],
+    whoItsForHeading: "Who needs it",
+    whoItsFor: ["Leisure & business travellers", "Students studying abroad", "Senior citizens & families travelling overseas"],
+    faqs: [
+      {
+        question: "Is travel insurance mandatory?",
+        answer:
+          "It is mandatory for visas to many countries, including the Schengen countries, and strongly recommended for every international trip.",
+      },
+    ],
+  },
+  {
+    slug: "children-education-plans",
+    category: "individual",
+    name: "Children Education Plans",
+    tagline: "Secure your child's education, whatever happens.",
+    summary:
+      "A children education plan helps you build a dedicated fund for your child's higher education, with life cover.",
+    featuresHeading: "Benefits",
+    features: [
+      { title: "Payouts timed to your child's education milestones" },
+      { title: "Waiver of Premium - the plan continues if the parent passes away" },
+      { title: "Disciplined, goal-based savings" },
+    ],
+    whoItsForHeading: "Who needs it",
+    whoItsFor: [
+      "Parents with young children",
+      "Parents planning higher education in India or abroad",
+      "Single-income families",
+    ],
+    faqs: [
+      {
+        question: "When should I start a children education plan?",
+        answer:
+          "As early as possible. Starting when your child is young gives your savings more time to grow and keeps premiums affordable.",
+      },
     ],
   },
 ];

@@ -1,18 +1,25 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, HeartPulse, ShieldPlus, Ambulance } from "lucide-react";
+import { pageMetadata } from "@/lib/seo";
+import { ArrowRight, HeartPulse, HardHat, Ambulance } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import benefitsImg from "@/images/7.jpeg";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Employee Benefits",
-  description: "Group health, life, and accident cover designed to attract and retain talent.",
-};
+  description: "Group health, workmen compensation, and accident cover designed to attract and retain talent.",
+  path: "/employee-benefits",
+});
 
 const benefits = [
   { icon: HeartPulse, title: "Group Health Cover", description: "Cashless hospitalisation cover for employees and their families." },
-  { icon: ShieldPlus, title: "Group Term Life", description: "Affordable life cover for your entire workforce at group rates." },
+  {
+    icon: HardHat,
+    title: "Workmen Compensation",
+    description:
+      "Covers your legal liability to compensate employees for work related injury in workplace, disability or death under the Employees' Compensation Act, 1923.",
+  },
   { icon: Ambulance, title: "Group Personal Accident", description: "Financial protection against accidental death or disability." },
 ];
 

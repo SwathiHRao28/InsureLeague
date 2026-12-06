@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { individualProducts, getProductBySlug } from "@/data/products";
 import { PolicyPageTemplate } from "@/components/PolicyPageTemplate";
 
@@ -15,7 +16,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const product = getProductBySlug("individual", slug);
   if (!product) return {};
-  return { title: product.name, description: product.summary };
+  return pageMetadata({ title: product.name, description: product.summary, path: `/individual/${product.slug}` });
 }
 
 export default async function IndividualProductPage({

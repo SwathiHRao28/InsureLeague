@@ -58,6 +58,7 @@ export async function POST(request: NextRequest) {
       customer_type: formData.customerType,
       insurance_category: formData.insuranceCategory,
       insurance_product: formData.insuranceProduct,
+      callback_date: formData.callbackDate,
       callback_time: formData.callbackTime,
       message: formData.message || null,
       status: "New",
@@ -80,6 +81,7 @@ export async function POST(request: NextRequest) {
       customerType: formData.customerType,
       insuranceCategory: formData.insuranceCategory,
       insuranceProduct: formData.insuranceProduct,
+      callbackDate: formData.callbackDate,
       callbackTime: formData.callbackTime,
       message: formData.message,
     });

@@ -13,6 +13,12 @@ import {
   HeartPulse,
   FileCheck,
   PiggyBank,
+  Briefcase,
+  Plane,
+  GraduationCap,
+  Award,
+  Presentation,
+  Images,
   ArrowRight,
   type LucideIcon,
 } from "lucide-react";
@@ -29,6 +35,12 @@ const iconMap: Record<NavIconName, LucideIcon> = {
   HeartPulse,
   FileCheck,
   PiggyBank,
+  Briefcase,
+  Plane,
+  GraduationCap,
+  Award,
+  Presentation,
+  Images,
 };
 
 export function NavDropdown({ group }: { group: NavGroup }) {
@@ -38,7 +50,7 @@ export function NavDropdown({ group }: { group: NavGroup }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 8 }}
       transition={{ duration: 0.18, ease: "easeOut" }}
-      className="absolute left-0 top-full z-50 w-80 overflow-hidden rounded-2xl border border-border bg-white p-2 shadow-lg"
+      className="absolute left-0 top-full z-50 w-72 overflow-hidden rounded-2xl border border-border bg-white p-2 shadow-lg"
     >
       <ul className="flex flex-col">
         {group.items.map((item) => {
@@ -63,7 +75,7 @@ export function NavDropdown({ group }: { group: NavGroup }) {
           href={group.seeAllHref}
           className="inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-primary hover:underline"
         >
-          See all
+          {group.seeAllLabel ?? "See all"}
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>

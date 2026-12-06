@@ -9,14 +9,19 @@ import { cn } from "@/lib/utils";
 import {
   corporateNav,
   individualNav,
+  galleryNav,
   primaryNavLinks,
   secondaryNavLinks,
+  type NavGroup,
 } from "@/data/navigation";
 import { NavDropdown } from "./NavDropdown";
 import { MobileMenu } from "./MobileMenu";
 
+// Order of the dropdowns in the second header row; plain links follow them.
+const dropdownGroups: NavGroup[] = [corporateNav, individualNav, galleryNav];
+
 export function Header() {
-  const [openDropdown, setOpenDropdown] = useState<"corporate" | "individual" | null>(null);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -81,47 +86,30 @@ export function Header() {
           className="mx-auto flex h-11 max-w-7xl items-center gap-10 px-4 sm:px-6 lg:px-8"
           onMouseLeave={() => setOpenDropdown(null)}
         >
-          <div className="relative">
-            <button
-              type="button"              onClick={() => setOpenDropdown(openDropdown === "corporate" ? null : "corporate")}              className={cn(
-                "flex items-center gap-1.5 text-sm font-medium transition-colors",
-                openDropdown === "corporate" ? "text-primary" : "text-foreground/80 hover:text-primary"
-              )}
-              aria-expanded={openDropdown === "corporate"}
-            >
-              Corporate
-              <ChevronDown
+          {dropdownGroups.map((group) => (
+            <div key={group.label} className="relative">
+              <button
+                type="button"
+                onClick={() => setOpenDropdown(openDropdown === group.label ? null : group.label)}
                 className={cn(
-                  "h-4 w-4 transition-transform duration-200",
-                  openDropdown === "corporate" && "rotate-180"
+                  "flex items-center gap-1.5 text-sm font-medium transition-colors",
+                  openDropdown === group.label ? "text-primary" : "text-foreground/80 hover:text-primary"
                 )}
-              />
-            </button>
-            <AnimatePresence>
-              {openDropdown === "corporate" && <NavDropdown group={corporateNav} />}
-            </AnimatePresence>
-          </div>
-
-          <div className="relative">
-            <button
-              type="button"              onClick={() => setOpenDropdown(openDropdown === "individual" ? null : "individual")}              className={cn(
-                "flex items-center gap-1.5 text-sm font-medium transition-colors",
-                openDropdown === "individual" ? "text-primary" : "text-foreground/80 hover:text-primary"
-              )}
-              aria-expanded={openDropdown === "individual"}
-            >
-              Individuals
-              <ChevronDown
-                className={cn(
-                  "h-4 w-4 transition-transform duration-200",
-                  openDropdown === "individual" && "rotate-180"
-                )}
-              />
-            </button>
-            <AnimatePresence>
-              {openDropdown === "individual" && <NavDropdown group={individualNav} />}
-            </AnimatePresence>
-          </div>
+                aria-expanded={openDropdown === group.label}
+              >
+                {group.label}
+                <ChevronDown
+                  className={cn(
+                    "h-4 w-4 transition-transform duration-200",
+                    openDropdown === group.label && "rotate-180"
+                  )}
+                />
+              </button>
+              <AnimatePresence>
+                {openDropdown === group.label && <NavDropdown group={group} />}
+              </AnimatePresence>
+            </div>
+          ))}
 
           {secondaryNavLinks.map((link) => (
             <Link

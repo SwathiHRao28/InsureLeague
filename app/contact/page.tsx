@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Phone, Mail, MapPin, Clock, Navigation } from "lucide-react";
 import { CallbackForm } from "@/components/forms/CallbackForm";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact Us",
   description: "Get in touch with InsureLeague for corporate or individual insurance advisory.",
-};
+  path: "/contact",
+});
 
 const OFFICE_ADDRESS =
-  "Infinite Basket Insurance Marketing P Ltd, 10/106, 10th Main, 11th A Cross Rd, Malleshwaram, Bengaluru - 560 003 - Karnataka";
+  "Infinite Basket Insurance Marketing Pvt Ltd, 10/106, 10th Main, 11th A Cross Rd, Malleshwaram, Bengaluru - 560 003 - Karnataka";
 const MAPS_EMBED_URL =
   "https://www.google.com/maps?q=" + encodeURIComponent(OFFICE_ADDRESS) + "&output=embed";
 const MAPS_LINK = "https://maps.app.goo.gl/wL4PTLL2TmEDZHPf6";

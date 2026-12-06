@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { ArrowLeft, Mail, Phone, Clock, Tag, MessageSquare } from "lucide-react";
+import { ArrowLeft, Mail, Phone, Clock, Tag, MessageSquare, CalendarDays } from "lucide-react";
 import { createClient, createServiceRoleClient } from "@/lib/supabase/server";
 import { formatDate } from "@/lib/utils";
 import { StatusSelect } from "@/components/admin/StatusSelect";
@@ -50,6 +50,11 @@ export default async function RequestDetailPage({
               <DetailRow icon={Phone} label="Phone" value={request.phone} />
               <DetailRow icon={Mail} label="Email" value={request.email} />
               <DetailRow icon={Tag} label="Customer type" value={request.customer_type} />
+              <DetailRow
+                icon={CalendarDays}
+                label="Preferred date"
+                value={request.callback_date ? formatDate(request.callback_date) : "Not given"}
+              />
               <DetailRow icon={Clock} label="Preferred time" value={request.callback_time} />
               <DetailRow icon={Tag} label="Insurance category" value={request.insurance_category} />
               <DetailRow icon={Tag} label="Insurance product" value={request.insurance_product} />

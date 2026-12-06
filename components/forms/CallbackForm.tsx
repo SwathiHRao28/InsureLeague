@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { Loader2, CheckCircle2 } from "lucide-react";
-import { callbackFormSchema, type CallbackFormValues } from "@/lib/validations/callback";
+import { callbackFormSchema, localDateString, type CallbackFormValues } from "@/lib/validations/callback";
 import {
   insuranceCategoryOptions,
   insuranceProductOptions,
@@ -15,6 +15,9 @@ import { cn } from "@/lib/utils";
 
 export function CallbackForm() {
   const [submitted, setSubmitted] = useState(false);
+  // Past days are greyed out in the calendar; only today or later can be picked.
+  const [minDate, setMinDate] = useState("");
+  useEffect(() => setMinDate(localDateString()), []);
   const {
     register,
     handleSubmit,
@@ -57,7 +60,7 @@ export function CallbackForm() {
         <CheckCircle2 className="mx-auto h-10 w-10 text-success" />
         <h3 className="mt-4 text-lg font-semibold text-foreground">Request received</h3>
         <p className="mt-2 text-sm text-muted-foreground">
-          Thank you — one of our advisors will call you back during your preferred time slot.
+          Thank you — one of our advisors will call you back on your preferred date and time slot.
         </p>
         <button
           type="button"
@@ -107,13 +110,23 @@ export function CallbackForm() {
         />
       </Field>
 
+      <Field label="Customer type" error={errors.customerType?.message}>
+        <select {...register("customerType")} className={inputClass(!!errors.customerType)} defaultValue="">
+          <option value="" disabled>Select customer type</option>
+          <option value="individual">Individual</option>
+          <option value="corporate">Corporate</option>
+        </select>
+      </Field>
+
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Customer type" error={errors.customerType?.message}>
-          <select {...register("customerType")} className={inputClass(!!errors.customerType)} defaultValue="">
-            <option value="" disabled>Select customer type</option>
-            <option value="individual">Individual</option>
-            <option value="corporate">Corporate</option>
-          </select>
+        <Field label="Preferred callback date" error={errors.callbackDate?.message}>
+          <input
+            {...register("callbackDate")}
+            type="date"
+            min={minDate || undefined}
+            onClick={(e) => e.currentTarget.showPicker?.()}
+            className={inputClass(!!errors.callbackDate)}
+          />
         </Field>
 
         <Field label="Preferred callback time" error={errors.callbackTime?.message}>

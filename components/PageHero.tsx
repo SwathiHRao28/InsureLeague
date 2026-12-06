@@ -11,6 +11,7 @@ export function PageHero({
   imageAlt,
   children,
   className,
+  imageClassName,
 }: {
   eyebrow: string;
   title: React.ReactNode;
@@ -19,10 +20,12 @@ export function PageHero({
   imageAlt: string;
   children?: React.ReactNode;
   className?: string;
+  /** e.g. "object-top" to keep faces in view when a photo is cropped on phones */
+  imageClassName?: string;
 }) {
   return (
-    <section className={cn("section-tint", className)}>
-      <div className="container-page grid items-center gap-8 py-10 sm:py-12 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:py-14">
+    <section className={cn("page-hero section-tint", className)}>
+      <div className="container-page grid items-center gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
         <div>
           <p className="eyebrow">{eyebrow}</p>
           <h1 className="mt-3 max-w-2xl text-4xl sm:text-5xl">{title}</h1>
@@ -38,7 +41,7 @@ export function PageHero({
             fill
             priority
             sizes="(min-width: 1024px) 600px, 100vw"
-            className="object-cover"
+            className={cn("object-cover", imageClassName)}
           />
         </div>
       </div>

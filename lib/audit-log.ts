@@ -7,7 +7,10 @@ type AuditAction =
   | "status_update"
   | "note_added"
   | "request_deleted"
-  | "export_csv";
+  | "export_csv"
+  | "blog_created"
+  | "blog_updated"
+  | "blog_deleted";
 
 // Writes to admin_audit_log via the service-role client since the admin table
 // itself is locked down to service-role only (RLS denies direct client writes).

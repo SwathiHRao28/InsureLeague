@@ -37,3 +37,19 @@ every action.
   no token in `localStorage` for XSS to grab.
 - Login attempts are rate-limited (5 per 15 minutes per IP) and every login
   attempt, success or failure, is written to `admin_audit_log`.
+
+## Database updates for the callback date and Blogs
+
+Run these two files once, in order, in Supabase → **SQL Editor**:
+
+1. `supabase/migrations/0003_callback_date.sql` adds the preferred callback date to callback requests.
+2. `supabase/migrations/0004_blog_posts.sql` creates the blog table and the `blog-images` photo bucket.
+
+Until 0003 is run, the contact form **cannot save requests**, so run it before deploying.
+
+## Writing blog posts
+
+Admin → **Blogs** → **New post**. Add a title, the text, a cover photo and any extra photos
+(JPG/PNG/WebP, up to 10 MB each), then **Publish post**. Posts appear on `/blogs`, newest first.
+Untick **Published** to keep a post as a draft. In the text, leave an empty line between
+paragraphs and start a line with `## ` for a sub-heading.

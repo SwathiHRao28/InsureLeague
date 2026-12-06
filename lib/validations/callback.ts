@@ -3,6 +3,20 @@ import { z } from "zod";
 // Indian mobile number: optional +91, then a 10-digit number starting 6-9.
 const phoneRegex = /^(\+91[-\s]?)?[6-9]\d{9}$/;
 
+// Today's date as YYYY-MM-DD in the visitor's own timezone (used for the date picker's minimum).
+export function localDateString(date = new Date()) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+// The earliest date that is still "today" somewhere in the world (UTC-12). The server checks
+// against this so a visitor abroad (e.g. an NRI) is never rejected for picking their own today.
+function earliestTodayAnywhere() {
+  return new Date(Date.now() - 12 * 60 * 60 * 1000).toISOString().slice(0, 10);
+}
+
 export const callbackFormSchema = z.object({
   fullName: z
     .string()
@@ -22,6 +36,10 @@ export const callbackFormSchema = z.object({
     errorMap: () => ({ message: "Select an insurance category" }),
   }),
   insuranceProduct: z.string().min(1, "Select an insurance product"),
+  callbackDate: z
+    .string({ required_error: "Select a preferred callback date" })
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "Select a preferred callback date")
+    .refine((value) => value >= earliestTodayAnywhere(), "Choose today or a later date"),
   callbackTime: z.enum(["morning", "afternoon", "evening"], {
     errorMap: () => ({ message: "Select a preferred callback time" }),
   }),

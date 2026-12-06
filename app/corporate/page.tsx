@@ -1,23 +1,26 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, Shield, UserCheck, Users, Lock, HardHat, FileCheck, PiggyBank } from "lucide-react";
+import { pageMetadata } from "@/lib/seo";
+import { ArrowRight, Shield, UserCheck, Users, Lock, HardHat, FileCheck, PiggyBank, Briefcase } from "lucide-react";
 import { corporateProducts } from "@/data/products";
 import corporateHero from "@/images/1.jpeg";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Corporate Insurance",
-  description: "Insurance solutions for businesses — Keyman, D&O, Employer-Employee, Cyber, and Project insurance.",
-};
+  description: "Insurance solutions for businesses — Keyman, D&O, Employer-Employee, Cyber, Project, and Professional Indemnity insurance.",
+  path: "/corporate",
+});
 
-const icons = { Shield, UserCheck, Users, Lock, HardHat, FileCheck, PiggyBank };
+const icons = { Shield, UserCheck, Users, Lock, HardHat, FileCheck, PiggyBank, Briefcase };
 const iconBySlug: Record<string, keyof typeof icons> = {
   "keyman-insurance": "Shield",
   "directors-liability-insurance": "UserCheck",
   "employer-employee-insurance": "Users",
   "cybersecurity-insurance": "Lock",
   "project-insurance": "HardHat",
+  "professional-indemnity-insurance": "Briefcase",
   "surety-bonds": "FileCheck",
   "gratuity-investments": "PiggyBank",
 };
